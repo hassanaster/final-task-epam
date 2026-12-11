@@ -10,12 +10,12 @@ class InventoryPage {
         return $("//*[@data-test='product-sort-container']")
     }
 
-    get itemPrices () {
-        return $$("//*[@data-test='inventory-item-price']")
-    }
-
     get inventoryItems () {
         return $$("//*[@data-test='inventory-item']")
+    }
+
+    get firstInventoryItem () {
+        return $("(//*[@data-test='inventory-item'])[1]")
     }
 
     get cartBadge () {
@@ -30,11 +30,15 @@ class InventoryPage {
     async getVisiblePrices () {
         const prices = []
 
-        // Read each visible price as text without changing its order.
-        for (const price of await this.itemPrices) {
-            if (await price.isDisplayed()) {
-                prices.push(await price.getText())
+        await this.firstInventoryItem.waitForDisplayed()
+        // Check each product separately so a missing or duplicated price cannot go unnoticed.
+        for (const item of await this.inventoryItems) {
+            const itemPrices = await item.$$(".//*[@data-test='inventory-item-price']")
+            if (itemPrices.length !== 1 || !(await itemPrices[0].isDisplayed())) {
+                const name = await item.$(".//*[@data-test='inventory-item-name']").getText()
+                throw new Error(`Expected exactly one visible price for product: ${name}`)
             }
+            prices.push(await itemPrices[0].getText())
         }
 
         return prices
@@ -42,7 +46,7 @@ class InventoryPage {
 
     async findProduct (productName) {
         // Wait for the inventory to appear before collecting its items.
-        await $("(//*[@data-test='inventory-item'])[1]").waitForDisplayed()
+        await this.firstInventoryItem.waitForDisplayed()
 
         // Match the supplied name against the text of each inventory item.
         for (const item of await this.inventoryItems) {

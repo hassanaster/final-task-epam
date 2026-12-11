@@ -22,9 +22,12 @@ Status: implemented in [sorting.e2e.js](specs/sorting.e2e.js).
 Scenario: Prices are sorted from low to high
   Given a standard user is on the inventory page
   When the user selects "Price (low to high)"
-  Then all visible item prices are read
+  Then exactly one visible price is read for each inventory item
   And the prices are verified to be in ascending order
 ```
+
+The [price completeness tests](specs/price-completeness.e2e.js) also check
+that missing, duplicated, and hidden prices are reported.
 
 ## Update the cart
 

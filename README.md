@@ -72,17 +72,19 @@ the executable tests use Mocha, not Cucumber.
 
 - `wdio.conf.js`: browser capabilities and test runner configuration.
 - `test\pageobjects`: page locators and actions.
-- `test\specs`: login, sorting, and cart browser scenarios.
+- `test\specs`: login, sorting, cart, and price-completeness browser tests.
 - `test\data\cart.data.js`: product names used by the cart scenario.
 - `test\utils\prices.js`: price parsing and order validation.
 - `test\unit\prices.test.js`: price-validation edge cases.
 
 ## Sorting validation
 
-The test reads the visible prices in their displayed order. It requires at
-least two prices, checks their dollar format, and converts them to numbers.
-It then compares each price with the next one; equal prices are allowed, but
-a decrease fails the test.
+The test checks that each inventory product has exactly one visible price,
+then reads the prices in their displayed order. It requires at least two
+prices, checks their dollar format, and converts them to numbers. It compares
+each price with the next one; equal prices are allowed, but a decrease fails
+the test. Additional browser tests simulate a missing, duplicated, or hidden
+price and verify that each problem is reported.
 
 ## Cart test data
 
