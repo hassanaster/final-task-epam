@@ -1,0 +1,41 @@
+# Test scenarios
+
+These Given-When-Then scenarios document the Mocha tests. They are not
+executable Cucumber feature files.
+
+## Login
+
+Status: implemented in [test.e2e.js](specs/test.e2e.js).
+
+```gherkin
+Scenario: A standard user logs in
+  Given the SauceDemo login page is open
+  When the standard user logs in with valid credentials
+  Then the inventory page is displayed
+```
+
+## Sort inventory by price
+
+Status: implemented in [sorting.e2e.js](specs/sorting.e2e.js).
+
+```gherkin
+Scenario: Prices are sorted from low to high
+  Given a standard user is on the inventory page
+  When the user selects "Price (low to high)"
+  Then all visible item prices are read
+  And the prices are verified to be in ascending order
+```
+
+## Update the cart
+
+Status: [test data](data/cart.data.js) is prepared; the automated test is pending.
+
+```gherkin
+Scenario: Remove one of two selected products from the inventory
+  Given a standard user is on the inventory page
+  And two different products are provided as test data
+  When the user adds both products to the cart
+  Then the cart badge shows 2
+  When the user removes one product from the inventory
+  Then the cart badge shows 1
+```

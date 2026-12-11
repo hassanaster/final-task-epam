@@ -28,3 +28,10 @@
 4. **Locators:** XPath, focusing on text-based selection.
 5. **Parametrization:** Use a Data Provider for the items being added and removed.
 6. **Documentation:** Add a README.md explaining the sorting validation logic.
+
+## Sorting validation
+
+The test reads the visible prices in their displayed order. It requires at
+least two prices, checks their dollar format, and converts them to numbers.
+It then compares each price with the next one; equal prices are allowed, but
+a decrease fails the test.
