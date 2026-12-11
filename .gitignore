@@ -1,0 +1,22 @@
+# Local work plan
+/WORK-PLAN.md
+
+# Installed dependencies and local npm cache
+node_modules/
+.npm/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and generated test results
+*.log
+coverage/
+allure-results/
+allure-report/
+test-results/
+
+# Operating system files
+.DS_Store
+Thumbs.db
