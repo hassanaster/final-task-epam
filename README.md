@@ -29,9 +29,63 @@
 5. **Parametrization:** Use a Data Provider for the items being added and removed.
 6. **Documentation:** Add a README.md explaining the sorting validation logic.
 
+## Prerequisites
+
+- Node.js and npm. The project was tested with Node.js 26.13.1 and npm 11.8.0.
+  WebdriverIO 10 requires a supported Node.js version; see its
+  [system requirements](https://webdriver.io/docs/gettingstarted/#system-requirements).
+- Firefox and Microsoft Edge, and an internet connection to access SauceDemo
+  and download any required browser drivers.
+
+## Installation
+
+Clone this repository, open a terminal in its root directory, and install the
+dependencies recorded in the lockfile:
+
+```powershell
+npm ci
+```
+
+## Running the tests
+
+Run all browser scenarios in Firefox and Edge:
+
+```powershell
+npm run wdio
+```
+
+WebdriverIO runs the spec files in separate workers. The configured
+`maxInstances` allows the browser sessions to run in parallel. The spec
+reporter prints each result in the terminal.
+
+Run the price-validation unit tests separately:
+
+```powershell
+node --test .\test\unit\prices.test.js
+```
+
+The browser tests use the public `standard_user` account provided by SauceDemo.
+The [scenario descriptions](test/SCENARIOS.md) use Given-When-Then wording;
+the executable tests use Mocha, not Cucumber.
+
+## Project structure
+
+- `wdio.conf.js`: browser capabilities and test runner configuration.
+- `test\pageobjects`: page locators and actions.
+- `test\specs`: login, sorting, and cart browser scenarios.
+- `test\data\cart.data.js`: product names used by the cart scenario.
+- `test\utils\prices.js`: price parsing and order validation.
+- `test\unit\prices.test.js`: price-validation edge cases.
+
 ## Sorting validation
 
 The test reads the visible prices in their displayed order. It requires at
 least two prices, checks their dollar format, and converts them to numbers.
 It then compares each price with the next one; equal prices are allowed, but
 a decrease fails the test.
+
+## Cart test data
+
+The cart scenario reads two different product names and the product to remove
+from `test\data\cart.data.js`. It checks that the badge changes from `2` to `1`
+after the selected product is removed from the inventory page.

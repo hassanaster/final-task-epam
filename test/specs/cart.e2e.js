@@ -23,7 +23,7 @@ describe('Given a standard user on the inventory page', () => {
         // When: remove the selected product without leaving the inventory.
         await InventoryPage.removeProductFromCart(productToRemove)
 
-        // Then: the cart badge shows the remaining product.
+        // Then: the cart badge shows one remaining item.
         await expect(InventoryPage.cartBadge).toHaveText('1')
     })
 })
