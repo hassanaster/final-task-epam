@@ -14,6 +14,14 @@ class InventoryPage {
         return $$("//*[@data-test='inventory-item-price']")
     }
 
+    get inventoryItems () {
+        return $$("//*[@data-test='inventory-item']")
+    }
+
+    get cartBadge () {
+        return $("//*[@data-test='shopping-cart-badge']")
+    }
+
     async sortByLowestPrice () {
         // Select the option using the text shown to the user.
         await this.sortMenu.selectByVisibleText('Price (low to high)')
@@ -30,6 +38,32 @@ class InventoryPage {
         }
 
         return prices
+    }
+
+    async findProduct (productName) {
+        // Wait for the inventory to appear before collecting its items.
+        await $("(//*[@data-test='inventory-item'])[1]").waitForDisplayed()
+
+        // Match the supplied name against the text of each inventory item.
+        for (const item of await this.inventoryItems) {
+            const name = await item.$(".//*[@data-test='inventory-item-name']").getText()
+            if (name === productName) {
+                return item
+            }
+        }
+
+        throw new Error(`Product not found in the inventory: ${productName}`)
+    }
+
+    async addProductToCart (productName) {
+        const product = await this.findProduct(productName)
+        // Search inside this product so the correct button is clicked.
+        await product.$(".//button[text()='Add to cart']").click()
+    }
+
+    async removeProductFromCart (productName) {
+        const product = await this.findProduct(productName)
+        await product.$(".//button[text()='Remove']").click()
     }
 }
 

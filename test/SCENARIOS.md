@@ -28,7 +28,8 @@ Scenario: Prices are sorted from low to high
 
 ## Update the cart
 
-Status: [test data](data/cart.data.js) is prepared; the automated test is pending.
+Status: implemented in [cart.e2e.js](specs/cart.e2e.js) using
+[test data](data/cart.data.js).
 
 ```gherkin
 Scenario: Remove one of two selected products from the inventory
